@@ -113,7 +113,8 @@ footer{font-size:14px;color:var(--muted)}.foot{background:var(--black);color:#c9
 .sc .tip{font-size:14px;color:var(--muted);margin:0}.sc .row{margin-top:auto}
 .nm-s{color:var(--wine);font-weight:700}
 .audio{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brand);color:#fff;width:max-content}
-@media(max-width:860px){.note,.scripts{grid-template-columns:minmax(0,1fr)}}
+.pre3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.note,.scripts,.pre3{grid-template-columns:minmax(0,1fr)}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;transition:transform .3s,opacity .3s;z-index:9;opacity:0;pointer-events:none}
 .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
 @media(max-width:860px){.hero,.msg,.rules{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
@@ -132,10 +133,25 @@ footer{font-size:14px;color:var(--muted)}.foot{background:var(--black);color:#c9
   </div>
 </header>
 <nav class="scroll" aria-label="Seções">
-  <a href="#como">Como funciona</a><a href="#cadencia">Cadência</a><a href="#mensagens">Aprovar mensagens</a><a href="#respostas">Respostas rápidas</a><a href="#secretaria">Regras da secretária</a>
+  <a href="#pre">Pré-atendimento</a><a href="#como">Como funciona</a><a href="#cadencia">Cadência</a><a href="#mensagens">Aprovar mensagens</a><a href="#respostas">Respostas rápidas</a><a href="#secretaria">Regras da secretária</a>
 </nav>
 
-<section class="band" id="como">
+<section class="band" id="pre">
+  <div class="wrap">
+    <h2>Pré-atendimento</h2>
+    <p class="muted" style="max-width:44em">É a primeira mensagem da secretária, logo depois que o lead manda a mensagem automática do anúncio (“Olá, quero saber mais sobre…”). O objetivo é um só: fazer a pessoa responder. Escolha a variação que combina com você e adapte com as suas palavras.</p>
+    <div class="scripts pre3" id="prescripts"></div>
+    <div class="rule" style="margin-top:16px"><h3>Antes de mandar</h3><ul>
+      <li><b>Responda rápido.</b> O ideal é em até 5 minutos no horário da clínica. Lead que espera esfria.</li>
+      <li><b>Apresente-se pelo nome.</b> A paciente precisa sentir que tem uma pessoa do outro lado.</li>
+      <li><b>Faça uma pergunta só</b> e termine a mensagem nela. Nada de textão nem preço logo de cara.</li>
+      <li>Troque [procedimento] pelo que o lead escreveu. Se ele não disse, tire essa parte.</li>
+      <li>Depois de enviar, mova o card para <b>Tentando contato</b>.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="band blush" id="como">
   <div class="wrap">
     <h2>Como funciona, em 3 passos</h2>
     <p class="muted">A secretária faz o primeiro passo. O resto é automático.</p>
@@ -313,6 +329,16 @@ const SC=[
 const scEl=document.getElementById('scripts');
 scEl.innerHTML=SC.map((x,i)=>`<div class="sc"><h3>${esc(x.t)}</h3>${x.a?'<span class="audio">Melhor em áudio</span>':''}<div class="say">${esc(x.s).replace(/\{nome\}/g,'<span class="nm-s">[nome]</span>')}</div><p class="tip">${esc(x.d)}</p><div class="row"><button class="btn" data-c="${i}">Copiar texto</button></div></div>`).join('');
 scEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;navigator.clipboard.writeText(SC[+b.dataset.c].s.replace(/\{nome\}/g,'[nome]')).then(()=>toast('Texto copiado')).catch(()=>toast('Selecione o texto e copie manualmente'))});
+
+/* pré-atendimento */
+const PRE=[
+ {t:'Variação 1 · Acolhedora',a:false,s:'Oi, {nome}! Tudo bem? Aqui é a [seu nome], da Ageless Clinic 😊\nVi que você quer saber mais sobre [procedimento]. Me conta: o que você gostaria de melhorar hoje?',d:'Boa para a maioria dos leads. Abre espaço para a pessoa falar da queixa dela.'},
+ {t:'Variação 2 · Direta',a:false,s:'Oi, {nome}! Que bom ter você por aqui. Sou a [seu nome], da equipe da Dra. Barbara.\nPara eu te ajudar melhor: você já fez algum tratamento antes ou seria a primeira vez?',d:'Uma pergunta fácil de responder. Já ajuda a entender o perfil do lead.'},
+ {t:'Variação 3 · Para gravar em áudio',a:true,s:'Oi, {nome}, tudo bem? Aqui é a [seu nome], da Ageless Clinic, da equipe da Dra. Barbara. Vi sua mensagem sobre [procedimento] e queria entender melhor o que você está buscando, para te explicar direitinho como funciona. Me conta o que você gostaria de melhorar?',d:'Leia como guia e grave do seu jeito, em até 40 segundos. Depois do áudio, mande só: “Te mandei um áudio 😊”.'}
+];
+const preEl=document.getElementById('prescripts');
+preEl.innerHTML=PRE.map((x,i)=>`<div class="sc"><h3>${esc(x.t)}</h3>${x.a?'<span class="audio">Áudio</span>':''}<div class="say">${esc(x.s).replace(/\{nome\}/g,'<span class="nm-s">[nome]</span>')}</div><p class="tip">${esc(x.d)}</p><div class="row"><button class="btn" data-p="${i}">Copiar texto</button></div></div>`).join('');
+preEl.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;navigator.clipboard.writeText(PRE[+b.dataset.p].s.replace(/\{nome\}/g,'[nome]')).then(()=>toast('Texto copiado')).catch(()=>toast('Selecione o texto e copie manualmente'))});
 
 }
 </script>
