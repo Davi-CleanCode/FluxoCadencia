@@ -14,12 +14,12 @@
    PICTURE: the cadence timeline you can tap, placed right under the title
    COLOUR and TYPE: white ground, black bands, orange accent as in the Novaes Mídia brand; Inter
    LAYOUT: compact header, then sections in reading order, no hero */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f2f2f2);--muted:light-dark(#5f6168,#a6a8ae);
 --blush:light-dark(#f4f4f5,#1a1a1c);--line:light-dark(#e4e4e7,#2c2c30);--wine:light-dark(#d64500,#ff6a1f);--brand:#fe5200;
 --wine-ink:light-dark(#ffffff,#141414);--card:light-dark(#ffffff,#161618);--black:#0f0f10;
 --bubble:light-dark(#dcf8c6,#0f4d40);--bubble-ink:light-dark(#173320,#e6f6ef);--ok:light-dark(#1f7a4d,#6fd3a1);--warn:light-dark(#a45a00,#f0b060)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
@@ -106,7 +106,7 @@ footer{font-size:14px;color:var(--muted)}.foot{background:var(--black);color:#c9
 .logo{width:44px;height:44px;border-radius:10px;flex:none}
 .top h1{font-size:clamp(28px,4.5vw,40px);margin:0}.top p{margin:2px 0 0;color:#b9b9bd}
 .note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.note div{border-radius:16px;padding:18px;background:var(--black);color:#eee}.note b{color:var(--brand)}
+.note div{border-radius:16px;padding:18px;background:var(--blush);border:1px solid var(--line);border-left:3px solid var(--brand)}.note b{color:var(--brand)}
 .scripts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .sc h3{font-size:19px}.sc .say{background:var(--blush);border-left:3px solid var(--brand);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:15px}
