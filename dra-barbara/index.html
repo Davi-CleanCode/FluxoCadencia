@@ -9,337 +9,299 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: direct, operational, a working manual for a clinic team
-   IDEA: an internal process sheet from the agency, Novaes Mídia's black header and orange marks
-   PICTURE: the cadence timeline you can tap, placed right under the title
-   COLOUR and TYPE: white ground, black bands, orange accent as in the Novaes Mídia brand; Inter
-   LAYOUT: compact header, then sections in reading order, no hero */
-:root{color-scheme:dark;
---bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f2f2f2);--muted:light-dark(#5f6168,#a6a8ae);
---blush:light-dark(#f4f4f5,#1a1a1c);--line:light-dark(#e4e4e7,#2c2c30);--wine:light-dark(#d64500,#ff6a1f);--brand:#fe5200;
---wine-ink:light-dark(#ffffff,#141414);--card:light-dark(#ffffff,#161618);--black:#0f0f10;
---bubble:light-dark(#dcf8c6,#0f4d40);--bubble-ink:light-dark(#173320,#e6f6ef);--ok:light-dark(#1f7a4d,#6fd3a1);--warn:light-dark(#a45a00,#f0b060)}
-:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: direct, operational manual for a clinic team, warm where it talks to patients
+   IDEA: an agency process sheet split in two: what the system does, what Stella does
+   PICTURE: the tappable cadence timeline and the WhatsApp bubbles of the approved messages
+   COLOUR and TYPE: Novaes Mídia night palette, black ground, brand orange #fe5200; Inter
+   LAYOUT: cover, title, sticky tabs (Visão geral, Automático, Manual), sections inside each tab */
+:root{color-scheme:dark;--bg:#0c0c0d;--panel:#141416;--panel2:#1b1b1e;--line:#2a2a2f;--ink:#f3f3f4;--muted:#a3a4ab;--brand:#fe5200;--brand2:#ff7a3a;--soft:rgba(254,82,0,.12);--ok:#3ccf8e;--bubble:#005c4b;--chat:#0b141a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}h3{font-size:22px}
-p{margin:0 0 12px}.muted{color:var(--muted)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
-.blush{background:var(--blush)}
-nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
-nav.scroll a:hover{border-color:var(--wine);color:var(--wine)}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
-.lead{font-size:18px;max-width:34em}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--blush);color:var(--ink)}
-.chip b{color:var(--wine)}
-/* timeline */
-.tl{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 14px;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
-.tl-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
-.tl-head small{color:var(--muted);font-size:13px}
-.step{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;position:relative;padding:10px 0;transition:opacity .3s}
-.step::before{content:"";position:absolute;left:86px;top:30px;bottom:-12px;width:2px;background:var(--line)}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.6vw,34px)}h3{font-size:20px}h4{font-size:16px}
+p{margin:0 0 10px}.muted{color:var(--muted)}b{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.cover{display:block;width:100%;height:clamp(130px,22vw,240px);object-fit:cover}
+.title{display:flex;align-items:center;gap:14px;padding:22px 0}
+.title img{width:46px;height:46px;border-radius:12px;flex:none}
+.title h1{font-size:clamp(28px,4.5vw,40px)}.title p{margin:2px 0 0;color:var(--muted)}
+.tabs{position:sticky;top:0;z-index:10;background:rgba(12,12,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.tab{flex:none;font:700 15px Inter,sans-serif;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab small{font-size:12px;font-weight:600;opacity:.8}
+.pane{display:none;padding:34px 0 60px}.pane.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+section{margin-bottom:46px}.head{margin-bottom:18px}.head p{max-width:46em;margin-top:8px}
+.sub{display:flex;gap:6px;overflow-x:auto;margin-bottom:26px}
+.sub a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.sub a:hover{border-color:var(--brand);color:var(--brand2)}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card.hl{background:linear-gradient(160deg,rgba(254,82,0,.16),var(--panel) 55%);border-color:rgba(254,82,0,.4)}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin-bottom:6px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--brand2);margin-bottom:10px}
+.kicker.ok{background:rgba(60,207,142,.14);color:var(--ok)}
+.num{font-size:38px;font-weight:800;color:var(--brand);line-height:1}
+.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:6px}
+.j{border-radius:16px;padding:14px;background:var(--panel);border:1px solid var(--line);font-size:14px;position:relative}
+.j .who{font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+.j.auto{border-color:rgba(254,82,0,.5)}.j.auto .who{color:var(--brand2)}
+.j h4{margin:4px 0}
+.board{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.col{flex:0 0 148px;border-radius:14px;padding:12px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.col b{display:block;font-size:14px;margin-bottom:2px}
+.col.here{background:var(--brand);border-color:var(--brand);color:#fff}.col.lost{border-style:dashed}
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 18px 10px}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;position:relative;padding:10px 0;transition:opacity .3s}
+.step::before{content:"";position:absolute;left:82px;top:30px;bottom:-12px;width:2px;background:var(--line)}
 .step:last-child::before{display:none}
-.when{font-family:Inter,sans-serif;font-weight:800;font-size:22px;color:var(--wine);text-align:right;white-space:nowrap;line-height:1.2}
-.when small{display:block;font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
-.body{position:relative;padding-left:24px}
-.body::before{content:"";position:absolute;left:-1px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--wine)}
-.body h4{margin:0 0 2px;font-size:16px}
-.body p{font-size:14px;margin:0 0 6px;color:var(--muted)}
-.ask{font:600 13px Inter,sans-serif;color:var(--wine);background:none;border:1px dashed var(--wine);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
-.ask:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
-.step.off{opacity:.32}.step.hit .body::before{background:var(--wine)}
-.result{margin-top:12px;border-radius:16px;background:var(--blush);padding:14px 16px;font-size:15px;display:none}
-.result.on{display:block}.result h4{margin:0 0 6px;font-size:15px;color:var(--wine)}
-.result ul{margin:0;padding-left:18px}.result button{margin-top:10px}
-/* how */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
-.three div{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
-.num{font-family:Inter,sans-serif;font-weight:800;font-size:40px;color:var(--wine);line-height:1}
-.board{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-top:18px}
-.col{flex:0 0 150px;border-radius:14px;padding:12px;background:var(--card);border:1px solid var(--line);font-size:13px}
-.col b{display:block;font-size:14px;margin-bottom:4px}
-.col.here{background:var(--wine);color:var(--wine-ink);border-color:var(--wine)}
-.col.lost{border-style:dashed}
-/* messages */
-.msgs{display:grid;gap:18px;margin-top:22px}
-.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
-.msg .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blush)}
-.tag.ok{background:var(--ok);color:var(--bg)}.tag.adj{background:var(--warn);color:var(--bg)}
-.phone{align-self:start;background:light-dark(#efe7de,#0e1412);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px}
-.bubble{align-self:flex-end;max-width:92%;background:var(--bubble);color:var(--bubble-ink);border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:15px;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.12)}
-.bubble .nm{background:light-dark(#b7e8a0,#1d6b58);border-radius:4px;padding:0 3px}
+.when{font-size:21px;font-weight:800;color:var(--brand);text-align:right;white-space:nowrap;line-height:1.2}
+.when small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.sb{position:relative;padding-left:24px}
+.sb::before{content:"";position:absolute;left:-1px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--brand)}
+.sb p{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.ask{font:600 13px Inter,sans-serif;color:var(--brand2);background:none;border:1px dashed var(--brand);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.step.off{opacity:.3}.step.hit .sb::before{background:var(--brand)}
+.result{display:none;margin:8px 0 10px;border-radius:16px;background:var(--soft);border:1px solid rgba(254,82,0,.35);padding:14px 16px;font-size:15px}
+.result.on{display:block}.result h4{color:var(--brand2);margin-bottom:6px}.result ul{margin:0;padding-left:18px}
+.msg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:center}
+.phone{background:var(--chat);border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:flex-end}
+.bubble{max-width:94%;background:var(--bubble);color:#e9fbf3;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:15px;white-space:pre-wrap}
+.bubble .nm{color:#9ff0c9;font-weight:700}
 .bubble time{display:block;text-align:right;font-size:11px;opacity:.6;margin-top:4px}
-textarea,input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
-label.small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.btn.pri{background:var(--wine);border-color:var(--wine);color:var(--wine-ink)}
-.btn.on-ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
-.btn.on-adj{background:var(--warn);border-color:var(--warn);color:var(--bg)}
-.hint{font-size:14px;color:var(--muted);margin-top:10px}.hint b{color:var(--ink)}
-.progress{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600}
-.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
-.send{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
-.send pre{white-space:pre-wrap;background:var(--blush);border-radius:14px;padding:14px;font:14px/1.5 Inter,sans-serif;max-height:260px;overflow:auto}
-/* rules */
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
-.rule{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.rule h3{font-size:20px;margin-bottom:8px}.rule ul{margin:0;padding-left:18px}.rule li{margin-bottom:6px}
+.msgs{display:grid;gap:14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.chip b{color:var(--brand2)}
+.sc{display:flex;flex-direction:column;gap:10px}
+.say{background:var(--panel2);border-left:3px solid var(--brand);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:15px}
+.say .nm{color:var(--brand2);font-weight:700}
+.tip{font-size:14px;color:var(--muted);margin:0}
+.badge{display:inline-block;width:max-content;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brand);color:#fff}
+.btn{font:600 14px Inter,sans-serif;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;width:max-content;margin-top:auto}
+.btn:hover{border-color:var(--brand)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fmt .card{display:flex;flex-direction:column;gap:8px}
+.fmt dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:14px}
+.fmt dt{color:var(--muted);font-weight:600}.fmt dd{margin:0}
+.note{border-radius:16px;padding:16px 18px;background:var(--soft);border:1px solid rgba(254,82,0,.35)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.split div{border-radius:12px;padding:12px;background:var(--blush);font-size:14px}
-/* quiz */
-.quiz{display:grid;gap:14px;margin-top:22px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.q p{font-weight:600}.opts{display:flex;flex-direction:column;gap:8px}
-.opts button{text-align:left;font:500 15px Inter,sans-serif;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.opts button.right{background:var(--ok);color:var(--bg);border-color:var(--ok)}.opts button.wrong{border-color:var(--warn);color:var(--warn)}
-.why{display:none;margin-top:10px;font-size:14px;color:var(--muted)}.why.on{display:block}
-footer{font-size:14px;color:var(--muted)}.foot{background:var(--black);color:#c9c9cc}
-.top{background:var(--black);color:#fff}
-.cover{display:block;width:100%;height:clamp(140px,24vw,260px);object-fit:cover;object-position:center}
-.titlebar{display:flex;align-items:center;gap:14px;padding:22px max(5vw,16px) 24px}
-.logo{width:44px;height:44px;border-radius:10px;flex:none}
-.top h1{font-size:clamp(28px,4.5vw,40px);margin:0}.top p{margin:2px 0 0;color:#b9b9bd}
-.note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.note div{border-radius:16px;padding:18px;background:var(--blush);border:1px solid var(--line);border-left:3px solid var(--brand)}.note b{color:var(--brand)}
-.scripts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.sc h3{font-size:19px}.sc .say{background:var(--blush);border-left:3px solid var(--brand);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:15px}
-.sc .tip{font-size:14px;color:var(--muted);margin:0}.sc .row{margin-top:auto}
-.nm-s{color:var(--wine);font-weight:700}
-.audio{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brand);color:#fff;width:max-content}
-.pre3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:860px){.note,.scripts,.pre3{grid-template-columns:minmax(0,1fr)}}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;transition:transform .3s,opacity .3s;z-index:9;opacity:0;pointer-events:none}
-.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
-@media(max-width:860px){.hero,.msg,.rules{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.step{grid-template-columns:58px minmax(0,1fr);gap:10px}.step::before{left:67px}.when{font-size:18px}.split{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.split div{border-radius:12px;padding:12px;background:var(--panel2);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);opacity:0;pointer-events:none;background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-weight:700;transition:.3s;z-index:20}
+.toast.on{transform:translateX(-50%);opacity:1}
+@media(max-width:900px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid2,.msg,.fmt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.step{grid-template-columns:56px minmax(0,1fr);gap:10px}.step::before{left:66px}.when{font-size:17px}.split{grid-template-columns:1fr}.tab{padding:10px 14px;font-size:14px}.tab small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-
-<header class="top">
+<header>
   <img class="cover" src="capa.jpg" alt="Novaes Mídia">
-  <div class="wrap titlebar">
-    <img class="logo" src="logo.png" alt="" width="44" height="44">
-    <div><h1>Fluxo de cadência</h1><p>Ageless Clinic · Dra. Barbara</p></div>
+  <div class="wrap title">
+    <img src="logo.png" alt="" width="46" height="46">
+    <div><h1>Fluxo de cadência</h1><p>Ageless Clinic · Dra. Barbara · secretária Stella</p></div>
   </div>
 </header>
-<nav class="scroll" aria-label="Seções">
-  <a href="#pre">Pré-atendimento</a><a href="#como">Como funciona</a><a href="#cadencia">Cadência</a><a href="#mensagens">Aprovar mensagens</a><a href="#respostas">Respostas rápidas</a><a href="#secretaria">Regras da secretária</a>
+
+<nav class="tabs" aria-label="Abas">
+  <div class="wrap" role="tablist">
+    <a class="tab" role="tab" href="#visao" data-t="visao">Visão geral</a>
+    <a class="tab" role="tab" href="#automatico" data-t="automatico">Automático <small>sistema</small></a>
+    <a class="tab" role="tab" href="#manual" data-t="manual">Manual <small>Stella</small></a>
+  </div>
 </nav>
 
-<section class="band" id="pre">
-  <div class="wrap">
-    <h2>Pré-atendimento</h2>
-    <p class="muted" style="max-width:44em">É a primeira mensagem da secretária, logo depois que o lead manda a mensagem automática do anúncio (“Olá, quero saber mais sobre…”). O objetivo é um só: fazer a pessoa responder. Escolha a variação que combina com você e adapte com as suas palavras.</p>
-    <div class="scripts pre3" id="prescripts"></div>
-    <div class="rule" style="margin-top:16px"><h3>Antes de mandar</h3><ul>
-      <li><b>Responda rápido.</b> O ideal é em até 5 minutos no horário da clínica. Lead que espera esfria.</li>
-      <li><b>Apresente-se pelo nome.</b> A paciente precisa sentir que tem uma pessoa do outro lado.</li>
-      <li><b>Faça uma pergunta só</b> e termine a mensagem nela. Nada de textão nem preço logo de cara.</li>
-      <li>Troque [procedimento] pelo que o lead escreveu. Se ele não disse, tire essa parte.</li>
-      <li>Depois de enviar, mova o card para <b>Tentando contato</b>.</li>
-    </ul></div>
-  </div>
-</section>
-
-<section class="band blush" id="como">
-  <div class="wrap">
-    <h2>Como funciona, em 3 passos</h2>
-    <p class="muted">A secretária faz o primeiro passo. O resto é automático.</p>
-    <div class="note">
-      <div><b>Use as suas palavras.</b> Os textos de resposta desta página são um caminho, não um roteiro para copiar. Adapte ao seu jeito de falar com as pacientes. O que importa é a ideia de cada resposta.</div>
-      <div><b>Mande áudio.</b> Quando o lead responder, prefira um áudio curto, de 30 segundos a 1 minuto, falando o nome da pessoa. Áudio passa confiança e faz a paciente sentir que está falando com alguém da clínica, não com um robô.</div>
-    </div>
-    <div class="three">
-      <div><span class="num">1</span><h3 style="margin:6px 0">Etiqueta</h3><p>O lead parou de responder? A secretária coloca a etiqueta <b>followupwhatsapp</b> na conversa do WhatsApp.</p></div>
-      <div><span class="num">2</span><h3 style="margin:6px 0">Coluna Follow up</h3><p>O card do lead vai sozinho para a coluna <b>Follow up</b> do funil. 5 horas depois sai a 1ª mensagem.</p></div>
-      <div><span class="num">3</span><h3 style="margin:6px 0">Resposta para tudo</h3><p>O lead respondeu? As mensagens param, a etiqueta sai e a secretária recebe um aviso para continuar o atendimento.</p></div>
-    </div>
-    <h3 style="margin-top:34px">Onde o lead está no funil</h3>
-    <div class="board" role="list">
-      <div class="col" role="listitem"><b>Novo Lead</b>Chegou pelo anúncio</div>
-      <div class="col" role="listitem"><b>Tentando contato</b>Clínica mandou mensagem</div>
-      <div class="col here" role="listitem"><b>Follow up</b>Parou de responder · mensagens automáticas</div>
-      <div class="col" role="listitem"><b>Contato realizado</b>Lead respondeu</div>
-      <div class="col" role="listitem"><b>Qualificado</b>Demonstrou interesse</div>
-      <div class="col" role="listitem"><b>Agendamento</b>Agendou a consulta</div>
-      <div class="col" role="listitem"><b>Cliente</b>Compareceu e fechou · marcar como Ganho</div>
-      <div class="col lost" role="listitem"><b>Perdido</b>Status, não coluna · escolher o motivo</div>
-    </div>
-  </div>
-</section>
-
-
-<section class="band" id="cadencia">
-  <div class="wrap">
-    <h2>A cadência</h2>
-    <p class="muted">5 mensagens em 8 dias, de segunda a sábado, das 8h às 20h. Na primeira resposta do lead, tudo para. Toque em “E se responder aqui?” para ver o que fazer em cada momento.</p>
-    <div class="tl" aria-live="polite" style="max-width:760px;margin-top:18px">
-      <div id="steps"></div>
-      <div class="result" id="result"></div>
-    </div>
-  </div>
-</section>
-<section class="band blush" id="mensagens">
-  <div class="wrap">
-    <h2>Mensagens para aprovar</h2>
-    <p class="muted" style="max-width:40em">Dra. Barbara, leia cada mensagem como se fosse a paciente. Pode editar o texto direto na caixa. Marque <b>Aprovar</b> ou <b>Pedir ajuste</b> e, no final, envie tudo para o Davi.</p>
-    <p class="hint">Onde aparece <b>Maria</b>, o sistema coloca o primeiro nome de cada lead.</p>
-    <div class="progress"><span id="count">0 de 5 aprovadas</span><div class="bar"><i id="barfill"></i></div></div>
-    <div class="msgs" id="msgs"></div>
-
-    <div class="send">
-      <h3>Qual é o presente da mensagem 4?</h3>
-      <p class="muted">A mensagem do dia 5 fala em um presente para quem agendar no mesmo dia. Ele só vale se for algo que a clínica realmente oferece.</p>
-      <input type="text" id="gift" placeholder="Ex.: uma condição especial na avaliação, definida pela Dra.">
-      <h3 style="margin-top:22px">Enviar aprovação</h3>
-      <p class="muted">O resumo abaixo junta tudo o que foi marcado nesta página.</p>
-      <pre id="summary"></pre>
-      <div class="row">
-        <button class="btn pri" id="copy">Copiar resumo</button>
-        <a class="btn" id="wa" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Abrir no WhatsApp</a>
-        <button class="btn" id="reset">Limpar marcações</button>
-      </div>
-      <p class="hint">As marcações ficam salvas só neste aparelho. Para o Davi receber, copie ou envie pelo WhatsApp.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band blush" id="respostas">
-  <div class="wrap">
-    <h2>Respostas rápidas</h2>
-    <p class="muted">Para as situações que mais aparecem. Não precisa ser igual: fale do seu jeito.</p>
-    <div class="scripts" id="scripts"></div>
-  </div>
-</section>
-
-<section class="band" id="secretaria">
-  <div class="wrap">
-    <h2>Regras da secretária</h2>
-    <p class="muted">A automação faz a insistência. A secretária faz o que só uma pessoa faz bem: conversar.</p>
-    <div class="rules">
-      <div class="rule"><h3>Quando o lead responde</h3><ul>
-        <li>Retome <b>exatamente de onde a conversa parou</b>. Nada de começar do zero.</li>
-        <li>Responda com <b>áudio</b> sempre que puder, principalmente para explicar valores e a avaliação.</li>
-        <li>Respondeu à mensagem de resultados? Envie <b>3 fotos</b> do mesmo sexo do lead e da mesma queixa ou procedimento. Só fotos com autorização da paciente.</li>
-        <li>Respondeu à mensagem do presente? Explique o presente e reforce que <b>vale só para agendamento feito naquele dia</b>. Não estenda o prazo.</li>
+<main class="wrap">
+<div class="pane" id="p-visao" role="tabpanel">
+  <section>
+    <div class="head"><h2>Quem faz o quê</h2><p class="muted">O sistema cuida da insistência. A Stella cuida da conversa.</p></div>
+    <div class="grid2">
+      <div class="card hl"><span class="kicker">Automático</span><h3>O sistema</h3><ul>
+        <li>Move o lead para a coluna <b>Follow up</b> quando a Stella coloca a etiqueta.</li>
+        <li>Manda as <b>5 mensagens aprovadas</b> em 8 dias.</li>
+        <li>Para tudo na primeira resposta e avisa a Stella.</li>
       </ul></div>
-      <div class="rule"><h3>Para não atrapalhar a automação</h3><ul>
+      <div class="card"><span class="kicker">Manual · Stella</span><h3>A Stella</h3><ul>
+        <li>Faz o <b>pré-atendimento</b> assim que o lead chega pelo anúncio.</li>
+        <li>Conversa, contorna objeções e agenda a consulta.</li>
+        <li>Usa áudio, vídeo bolinha e outros formatos que só uma pessoa consegue mandar.</li>
+      </ul></div>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h2>A jornada do lead</h2></div>
+    <div class="journey">
+      <div class="j"><span class="who">STELLA</span><h4>Pré-atendimento</h4>Responde o “quero saber mais” do anúncio.</div>
+      <div class="j"><span class="who">STELLA</span><h4>Conversa</h4>Entende o caso, contorna objeções, oferece horário.</div>
+      <div class="j"><span class="who">STELLA</span><h4>Parou de responder</h4>Tenta 1 formato criativo no mesmo dia.</div>
+      <div class="j auto"><span class="who">SISTEMA</span><h4>Etiqueta</h4>Cadência automática de 8 dias.</div>
+      <div class="j"><span class="who">STELLA</span><h4>Respondeu</h4>Retoma de onde parou, de preferência com áudio.</div>
+      <div class="j"><span class="who">STELLA</span><h4>Não respondeu</h4>Perdido ou nova tentativa em 30 dias.</div>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h2>Onde o lead fica no funil</h2></div>
+    <div class="board">
+      <div class="col"><b>Novo Lead</b>Chegou pelo anúncio</div>
+      <div class="col"><b>Tentando contato</b>Stella mandou mensagem</div>
+      <div class="col here"><b>Follow up</b>Mensagens automáticas</div>
+      <div class="col"><b>Contato realizado</b>Lead respondeu</div>
+      <div class="col"><b>Qualificado</b>Demonstrou interesse</div>
+      <div class="col"><b>Agendamento</b>Agendou a consulta</div>
+      <div class="col"><b>Cliente</b>Compareceu e fechou · Ganho</div>
+      <div class="col lost"><b>Perdido</b>Status, com motivo</div>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="note"><b>Use as suas palavras.</b> Os textos da aba Manual são um caminho, não um roteiro para copiar. Stella, adapte ao seu jeito de falar com as pacientes.</div>
+    <div class="note"><b>Mande áudio.</b> Quando o lead responder, prefira um áudio curto, de 30 segundos a 1 minuto, falando o nome da pessoa. Passa confiança e mostra que tem gente de verdade do outro lado.</div>
+  </div>
+</div>
+
+<div class="pane" id="p-automatico" role="tabpanel">
+  <section>
+    <div class="head"><span class="kicker">Feito pelo sistema</span><h2>Como a automação funciona</h2></div>
+    <div class="grid3">
+      <div class="card"><span class="num">1</span><h3 style="margin:6px 0">Etiqueta</h3><p class="muted">A Stella coloca a etiqueta <b>followupwhatsapp</b> na conversa do lead que parou de responder.</p></div>
+      <div class="card"><span class="num">2</span><h3 style="margin:6px 0">Coluna Follow up</h3><p class="muted">O card vai sozinho para <b>Follow up</b>. 5 horas depois sai a 1ª mensagem.</p></div>
+      <div class="card"><span class="num">3</span><h3 style="margin:6px 0">Resposta para tudo</h3><p class="muted">O lead respondeu? As mensagens param, a etiqueta sai e a Stella recebe um aviso.</p></div>
+    </div>
+    <div class="facts"><span class="chip"><b>5</b> mensagens</span><span class="chip"><b>8</b> dias</span><span class="chip">Seg a sáb, <b>8h às 20h</b></span><span class="chip">Para na <b>1ª resposta</b></span></div>
+  </section>
+  <section>
+    <div class="head"><h2>A cadência</h2><p class="muted">Toque em “E se responder aqui?” para ver o que a Stella faz em cada momento.</p></div>
+    <div class="tl" aria-live="polite"><div id="steps"></div><div class="result" id="result"></div></div>
+  </section>
+  <section>
+    <div class="head"><span class="kicker ok">Aprovadas pela Dra. Barbara</span><h2>As mensagens</h2><p class="muted">É assim que o lead recebe no WhatsApp. Onde aparece <b>Maria</b>, o sistema coloca o primeiro nome de cada lead.</p></div>
+    <div class="msgs" id="msgs"></div>
+  </section>
+</div>
+
+<div class="pane" id="p-manual" role="tabpanel">
+  <nav class="sub" aria-label="Seções do manual"><a href="#pre">Pré-atendimento</a><a href="#formatos">Follow-ups criativos</a><a href="#consulta">Valor da consulta</a><a href="#objecoes">Outras objeções</a><a href="#regras">Regras</a></nav>
+
+  <section id="pre">
+    <div class="head"><span class="kicker">Feito pela Stella</span><h2>Pré-atendimento</h2><p class="muted">A primeira mensagem depois do “Olá, quero saber mais sobre…” do anúncio. O objetivo é um só: fazer a pessoa responder. Responda em até 5 minutos, faça uma pergunta só e, depois de enviar, mova o card para Tentando contato.</p></div>
+    <div class="grid3" id="pre-list"></div>
+  </section>
+
+  <section id="formatos">
+    <div class="head"><h2>Follow-ups criativos</h2><p class="muted">Formatos que o sistema não consegue mandar e que chamam mais atenção que texto. Use <b>no mesmo dia em que o lead parou de responder, antes de colocar a etiqueta</b>, ou depois que a cadência automática terminar. Enquanto a etiqueta estiver ativa, deixe o sistema trabalhar.</p></div>
+    <div class="fmt" id="fmt-list"></div>
+  </section>
+
+  <section id="consulta">
+    <div class="head"><h2>Objeções sobre o valor da consulta</h2><p class="muted">A consulta com a Dra. Barbara é paga. Quando o lead estranhar, mostre o que ele leva dela, sem se desculpar pelo valor.</p></div>
+    <div class="grid2" id="cons-list"></div>
+  </section>
+
+  <section id="objecoes">
+    <div class="head"><h2>Outras objeções</h2><p class="muted">As situações que mais aparecem. Fale do seu jeito.</p></div>
+    <div class="grid2" id="obj-list"></div>
+  </section>
+
+  <section id="regras">
+    <div class="head"><h2>Regras da Stella</h2></div>
+    <div class="grid2">
+      <div class="card"><h3>Quando o lead responde</h3><ul>
+        <li>Retome <b>exatamente de onde a conversa parou</b>.</li>
+        <li>Responda com <b>áudio</b> sempre que puder, principalmente para falar de valores e da consulta.</li>
+        <li>Respondeu à mensagem de resultados? Envie <b>3 fotos</b> do mesmo sexo do lead e da mesma queixa. Só fotos com autorização da paciente.</li>
+        <li>Respondeu à mensagem do presente? Explique o presente que a Dra. definiu e reforce que <b>vale só para agendamento feito naquele dia</b>.</li>
+      </ul></div>
+      <div class="card"><h3>Para não atrapalhar a automação</h3><ul>
         <li>Coloque a etiqueta <b>só quando o lead parar de responder</b>. Paciente recorrente não entra.</li>
-        <li>Para parar as mensagens, <b>tire a etiqueta</b>. Mover o card de coluna não para os envios.</li>
-        <li>Se o lead responder <b>nas primeiras 5 horas</b>, tire a etiqueta na hora. Nesse intervalo o sistema ainda não percebe a resposta.</li>
+        <li>Para parar as mensagens, <b>tire a etiqueta</b>. Mover o card não para os envios.</li>
+        <li>Se o lead responder <b>nas primeiras 5 horas</b>, tire a etiqueta na hora.</li>
         <li>Não mande follow-up manual enquanto a etiqueta estiver ativa.</li>
       </ul></div>
-      <div class="rule" style="grid-column:1/-1"><h3>Depois das 5 mensagens sem resposta</h3>
-        <p>No dia 10 o lead ganha a tag <b>sem-resposta-follow-up</b> e a secretária recebe um aviso. Aí ela decide:</p>
-        <div class="split">
-          <div><b>Conversou e rendeu assunto</b><br>Deixe separado para uma nova tentativa em cerca de 30 dias.</div>
-          <div><b>Nunca respondeu nada</b><br>Marque como <b>Perdido</b> e escolha o motivo “Não respondeu”.</div>
-        </div>
+      <div class="card" style="grid-column:1/-1"><h3>Depois das 5 mensagens sem resposta</h3>
+        <p class="muted">No dia 10 o lead ganha a tag <b>sem-resposta-follow-up</b> e a Stella recebe um aviso.</p>
+        <div class="split"><div><b>Conversou e sumiu</b><br>Separe para uma nova tentativa em cerca de 30 dias, com um formato criativo.</div><div><b>Nunca respondeu nada</b><br>Marque como <b>Perdido</b>, motivo “Não respondeu”.</div></div>
       </div>
     </div>
-  </div>
-</section>
-
-
-
-<footer class="band foot"><div class="wrap">Novaes Mídia · Fluxo de cadência da Ageless Clinic. Dúvidas sobre a automação, fale com o Davi.</div></footer>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">Novaes Mídia · Fluxo de cadência da Ageless Clinic. Dúvidas sobre a automação, fale com o Davi.</div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const MSGS=[
- {id:'fu1',when:'5h',sub:'depois',title:'Lembrete leve',goal:'Puxar a conversa de volta sem pressão.',text:'Oi, {nome}! Conseguiu ver minha última mensagem? 😊',reply:'Retome exatamente de onde a conversa parou.'},
- {id:'fu2',when:'Dia 1',sub:'',title:'Resultados',goal:'Despertar o desejo mostrando casos reais.',text:'Oii, {nome}! Tudo bem? Estava organizando alguns resultados de pacientes aqui da clínica e lembrei de você 🥰\nPosso te mostrar alguns casos parecidos com o seu?',reply:'Envie 3 fotos de resultado: mesmo sexo do lead e mesma queixa ou procedimento, só com autorização da paciente.'},
- {id:'fu3',when:'Dia 3',sub:'',title:'Tirar a dúvida',goal:'Descobrir o que está travando a decisão.',text:'{nome}, muita gente fica em dúvida sobre valor, resultado ou tempo de recuperação. Qual dessas é a sua? Te explico direitinho 💬',reply:'Responda a dúvida e já ofereça dois horários de avaliação.'},
- {id:'fu4',when:'Dia 5',sub:'',title:'Presente',goal:'Dar um motivo para agendar hoje.',text:'{nome}, a Dra. Barbara liberou um presente para você 🎁 Ele vale para quem agendar a avaliação hoje.\nVocê pode falar agora?',reply:'Conte qual é o presente e reforce que vale só para agendamento feito hoje. Não estenda o prazo.'},
- {id:'fu5',when:'Dia 8',sub:'',title:'Encerramento',goal:'Fechar com elegância e deixar a porta aberta.',text:'{nome}, vou encerrar seu atendimento por aqui para não te incomodar 🥺\nSe quiser retomar, é só me chamar que eu te atendo na hora ❤️',reply:'Agradeça o retorno e continue a conversa normalmente.'}
-];
-const KEY='ageless-followup-v1';
-let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const txt=m=>(st[m.id]&&st[m.id].text!=null)?st[m.id].text:m.text;
-const bubble=t=>esc(t).replace(/\{nome\}/g,'<span class="nm">Maria</span>');
+const nm=(t,label)=>esc(t).replace(/\{nome\}/g,`<span class="nm">${label}</span>`);
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)};
+const copy=t=>navigator.clipboard.writeText(t.replace(/\{nome\}/g,'[nome]')).then(()=>toast('Texto copiado')).catch(()=>toast('Selecione o texto e copie'));
 
-/* timeline */
-const steps=[{id:'tag',when:'0h',sub:'etiqueta',title:'Secretária coloca a etiqueta',goal:'O card vai para a coluna Follow up.'},...MSGS,{id:'end',when:'Dia 10',sub:'',title:'Fim da cadência',goal:'Tag sem-resposta-follow-up e aviso para a secretária.'}];
+const tabs=[...document.querySelectorAll('.tab')];
+const SUB={pre:1,formatos:1,consulta:1,objecoes:1,regras:1};
+function show(){const h=location.hash.slice(1);const t=SUB[h]?'manual':(['visao','automatico','manual'].includes(h)?h:'visao');
+ tabs.forEach(a=>a.setAttribute('aria-selected',String(a.dataset.t===t)));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+ if(SUB[h]){const el=document.getElementById(h);if(el)el.scrollIntoView()}else if(h)window.scrollTo({top:document.querySelector('.tabs').offsetTop})}
+window.addEventListener('hashchange',show);show();
+
+const MSGS=[
+ {when:'5h',sub:'depois',title:'Lembrete leve',goal:'Puxar a conversa de volta sem pressão.',text:'Oi, {nome}! Conseguiu ver minha última mensagem? 😊',reply:'Retome exatamente de onde a conversa parou.'},
+ {when:'Dia 1',title:'Resultados',goal:'Despertar o desejo com casos reais.',text:'Oii, {nome}! Tudo bem? Estava organizando alguns resultados de pacientes aqui da clínica e lembrei de você 🥰\nPosso te mostrar alguns casos parecidos com o seu?',reply:'Envie 3 fotos de resultado do mesmo sexo e da mesma queixa, só com autorização da paciente.'},
+ {when:'Dia 3',title:'Tirar a dúvida',goal:'Descobrir o que trava a decisão.',text:'{nome}, muita gente fica em dúvida sobre valor, resultado ou tempo de recuperação. Qual dessas é a sua? Te explico direitinho 💬',reply:'Responda a dúvida e já ofereça dois horários de consulta.'},
+ {when:'Dia 5',title:'Presente',goal:'Dar um motivo para agendar hoje.',text:'{nome}, a Dra. Barbara liberou um presente para você 🎁 Ele vale para quem agendar a avaliação hoje.\nVocê pode falar agora?',reply:'Explique o presente e reforce que vale só para agendamento feito hoje.'},
+ {when:'Dia 8',title:'Encerramento',goal:'Fechar com elegância e deixar a porta aberta.',text:'{nome}, vou encerrar seu atendimento por aqui para não te incomodar 🥺\nSe quiser retomar, é só me chamar que eu te atendo na hora ❤️',reply:'Agradeça o retorno e continue a conversa normalmente.'}
+];
+const STEPS=[{when:'0h',sub:'etiqueta',title:'Stella coloca a etiqueta',goal:'O card vai para a coluna Follow up.',tag:1},...MSGS,{when:'Dia 10',title:'Fim da cadência',goal:'Tag sem-resposta-follow-up e aviso para a Stella.',end:1}];
 const stepsEl=document.getElementById('steps'),res=document.getElementById('result');
-stepsEl.innerHTML=steps.map((s,i)=>`<div class="step" data-i="${i}"><div class="when">${esc(s.when)}${s.sub?`<small>${esc(s.sub)}</small>`:''}</div><div class="body"><h4>${esc(s.title)}</h4><p>${esc(s.goal)}</p>${s.id!=='end'?`<button class="ask" data-i="${i}">E se responder aqui?</button>`:''}</div></div>`).join('');
-stepsEl.addEventListener('click',e=>{const b=e.target.closest('.ask');if(!b)return;const i=+b.dataset.i;
+stepsEl.innerHTML=STEPS.map((s,i)=>`<div class="step" data-i="${i}"><div class="when">${esc(s.when)}${s.sub?`<small>${esc(s.sub)}</small>`:''}</div><div class="sb"><h4>${esc(s.title)}</h4><p>${esc(s.goal)}</p>${s.end?'':`<button class="ask" data-i="${i}">E se responder aqui?</button>`}</div></div>`).join('');
+stepsEl.addEventListener('click',e=>{const b=e.target.closest('.ask');if(!b)return;const i=+b.dataset.i,s=STEPS[i];
  stepsEl.querySelectorAll('.step').forEach(el=>{const k=+el.dataset.i;el.classList.toggle('off',k>i);el.classList.toggle('hit',k===i)});
- const s=steps[i];
- const items=s.id==='tag'
-  ?['O sistema ainda não percebe essa resposta.','<b>Tire a etiqueta na hora</b> para a 1ª mensagem não sair.','Continue a conversa de onde parou, de preferência com um áudio.']
-  :['As próximas mensagens <b>não saem mais</b>.','A etiqueta sai sozinha e a secretária recebe um aviso.',esc(s.reply),'Responda com um <b>áudio curto</b>, chamando pelo nome.'];
- res.innerHTML=`<h4>${s.id==='tag'?'Respondeu antes da 1ª mensagem':'Respondeu à mensagem “'+esc(s.title)+'”'}</h4><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul><button class="ask" id="clear">Ver a cadência inteira</button>`;
- res.classList.add('on');
-});
+ const li=s.tag?['Nas primeiras 5h o sistema ainda não percebe a resposta.','<b>Tire a etiqueta na hora</b> para a 1ª mensagem não sair.','Continue a conversa de onde parou, de preferência com áudio.']
+  :['As próximas mensagens <b>não saem mais</b>.','A etiqueta sai sozinha e a Stella recebe um aviso.',esc(s.reply),'Responda com um <b>áudio curto</b>, chamando pelo nome.'];
+ res.innerHTML=`<h4>${s.tag?'Respondeu antes da 1ª mensagem':'Respondeu à mensagem “'+esc(s.title)+'”'}</h4><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button class="ask" id="clear" style="margin-top:10px">Ver a cadência inteira</button>`;
+ res.classList.add('on')});
 res.addEventListener('click',e=>{if(e.target.id!=='clear')return;stepsEl.querySelectorAll('.step').forEach(el=>el.classList.remove('off','hit'));res.classList.remove('on')});
+document.getElementById('msgs').innerHTML=MSGS.map((m,i)=>`<div class="card msg"><div><span class="kicker ok">Mensagem ${i+1} · ${esc(m.when)}${m.sub?' '+esc(m.sub):''} · aprovada</span><h3>${esc(m.title)}</h3><p class="muted" style="margin-top:6px">${esc(m.goal)}</p><p class="tip"><b>Se responder:</b> ${esc(m.reply)}</p></div><div class="phone"><div class="bubble">${nm(m.text,'Maria')}<time>10:12</time></div></div></div>`).join('');
 
-/* messages */
-const msgsEl=document.getElementById('msgs');
-const renderMsgs=()=>{msgsEl.innerHTML=MSGS.map((m,i)=>{const s=st[m.id]||{};const stTag=s.status==='ok'?'<span class="tag ok">Aprovada</span>':s.status==='adj'?'<span class="tag adj">Ajuste pedido</span>':'<span class="tag">Aguardando</span>';
- return `<article class="msg" data-id="${m.id}"><div><div class="meta"><span class="tag">Mensagem ${i+1} · ${esc(m.when)}${m.sub?' '+esc(m.sub):''}</span>${stTag}</div><h3>${esc(m.title)}</h3><p class="muted">${esc(m.goal)}</p>
- <label class="small" for="t-${m.id}">Texto da mensagem</label><textarea id="t-${m.id}" rows="4" data-f="text">${esc(txt(m))}</textarea>
- <label class="small" for="c-${m.id}">Comentário (opcional)</label><input type="text" id="c-${m.id}" data-f="note" value="${esc(s.note||'')}" placeholder="Ex.: trocar o emoji, deixar mais curto">
- <div class="row"><button class="btn ${s.status==='ok'?'on-ok':''}" data-s="ok">Aprovar</button><button class="btn ${s.status==='adj'?'on-adj':''}" data-s="adj">Pedir ajuste</button></div>
- <p class="hint"><b>Se responder:</b> ${esc(m.reply)}</p></div>
- <div class="phone" aria-label="Prévia no WhatsApp"><div class="bubble" id="b-${m.id}">${bubble(txt(m))}<time>${m.id==='fu1'?'14:05':'10:12'}</time></div></div></article>`}).join('');};
-renderMsgs();
-msgsEl.addEventListener('input',e=>{const a=e.target.closest('.msg');if(!a)return;const id=a.dataset.id;st[id]=st[id]||{};st[id][e.target.dataset.f]=e.target.value;
- if(e.target.dataset.f==='text'){const b=document.getElementById('b-'+id);b.innerHTML=bubble(e.target.value)+'<time>10:12</time>'}save();summary()});
-msgsEl.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.closest('.msg').dataset.id;st[id]=st[id]||{};st[id].status=st[id].status===b.dataset.s?'':b.dataset.s;save();renderMsgs();summary()});
-
-/* summary */
-const gift=document.getElementById('gift');gift.value=st.gift||'';
-gift.addEventListener('input',()=>{st.gift=gift.value;save();summary()});
-const sumEl=document.getElementById('summary'),wa=document.getElementById('wa');
-function summary(){const ok=MSGS.filter(m=>(st[m.id]||{}).status==='ok').length;
- document.getElementById('count').textContent=`${ok} de 5 aprovadas`;document.getElementById('barfill').style.width=ok*20+'%';
- const lines=['Aprovação do follow-up · Ageless Clinic',''];
- MSGS.forEach((m,i)=>{const s=st[m.id]||{};const label=s.status==='ok'?'APROVADA':s.status==='adj'?'AJUSTE PEDIDO':'PENDENTE';
-  lines.push(`${i+1}. ${m.title} (${m.when}${m.sub?' '+m.sub:''}): ${label}`);lines.push(txt(m));if(s.note)lines.push('Comentário: '+s.note);lines.push('')});
- lines.push('Presente da mensagem 4: '+(st.gift||'não definido'));
- const t=lines.join('\n');sumEl.textContent=t;wa.href='https://wa.me/?text='+encodeURIComponent(t);return t}
-summary();
-const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
-document.getElementById('copy').addEventListener('click',()=>{navigator.clipboard.writeText(summary()).then(()=>toast('Resumo copiado')).catch(()=>toast('Selecione o texto e copie manualmente'))});
-document.getElementById('reset').addEventListener('click',()=>{st={};save();gift.value='';renderMsgs();summary();toast('Marcações limpas')});
-
-
-/* respostas rápidas */
-const SC=[
- {t:'Chegou perguntando o preço',a:true,s:'Oi, {nome}! Que bom que você chamou 😊\nO valor depende do que o seu caso precisa, por isso a Dra. Barbara faz uma avaliação antes de indicar o tratamento.\nMe conta: o que você gostaria de melhorar? Assim eu já te explico como funciona.',d:'Nunca ignore a pergunta do preço. Mostre por que depende da avaliação e puxe a conversa para o que a pessoa quer.'},
- {t:'Insistiu no valor',a:true,s:'Entendo, {nome}! Para te passar um valor certo, a Dra. precisa avaliar o seu caso. Na avaliação você já sai sabendo exatamente o investimento.\nQuer que eu veja um horário para você esta semana?',d:'Se a clínica trabalhar com valor “a partir de”, pode informar aqui. Depois, ofereça um horário.'},
- {t:'“Tá caro”',a:true,s:'Entendo, é um investimento mesmo. Me conta: ficou acima do que você tinha planejado ou está comparando com outro lugar?\nAssim eu vejo a melhor forma de pagamento para você.',d:'Descubra o motivo antes de responder. Fale só das formas de pagamento que a clínica já oferece.'},
- {t:'“Vou pensar”',a:false,s:'Claro, {nome}! É uma decisão importante. Ficou alguma dúvida que eu possa te ajudar agora?\nSe quiser, deixo um horário separado para você e, se mudar de ideia, é só me avisar.',d:'Quase sempre existe uma dúvida por trás. Pergunte qual é.'},
- {t:'“Preciso falar com meu marido / minha esposa”',a:true,s:'Super entendo! Quer que eu te mande um áudio resumindo tudo, para você mostrar para ele(a)?\nSe preferir, ele(a) pode vir junto na avaliação também.',d:'Facilite a conversa em casa e convide quem decide junto.'},
- {t:'Medo, insegurança ou “já fiz e não gostei”',a:true,s:'É super normal ter esse receio, {nome}. Na avaliação a Dra. Barbara olha o seu caso com calma, explica cada etapa e só indica o que fizer sentido para você.',d:'Acolha primeiro, sem prometer resultado. Um áudio aqui faz muita diferença.'}
-];
-const scEl=document.getElementById('scripts');
-scEl.innerHTML=SC.map((x,i)=>`<div class="sc"><h3>${esc(x.t)}</h3>${x.a?'<span class="audio">Melhor em áudio</span>':''}<div class="say">${esc(x.s).replace(/\{nome\}/g,'<span class="nm-s">[nome]</span>')}</div><p class="tip">${esc(x.d)}</p><div class="row"><button class="btn" data-c="${i}">Copiar texto</button></div></div>`).join('');
-scEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;navigator.clipboard.writeText(SC[+b.dataset.c].s.replace(/\{nome\}/g,'[nome]')).then(()=>toast('Texto copiado')).catch(()=>toast('Selecione o texto e copie manualmente'))});
-
-/* pré-atendimento */
+const card=(x,i,key)=>`<div class="card sc"><h3>${esc(x.t)}</h3>${x.a?`<span class="badge">${x.a===2?'Áudio':'Melhor em áudio'}</span>`:''}<div class="say">${nm(x.s,'[nome]')}</div><p class="tip">${esc(x.d)}</p><button class="btn" data-k="${key}" data-i="${i}">Copiar texto</button></div>`;
 const PRE=[
- {t:'Variação 1 · Acolhedora',a:false,s:'Oi, {nome}! Tudo bem? Aqui é a [seu nome], da Ageless Clinic 😊\nVi que você quer saber mais sobre [procedimento]. Me conta: o que você gostaria de melhorar hoje?',d:'Boa para a maioria dos leads. Abre espaço para a pessoa falar da queixa dela.'},
- {t:'Variação 2 · Direta',a:false,s:'Oi, {nome}! Que bom ter você por aqui. Sou a [seu nome], da equipe da Dra. Barbara.\nPara eu te ajudar melhor: você já fez algum tratamento antes ou seria a primeira vez?',d:'Uma pergunta fácil de responder. Já ajuda a entender o perfil do lead.'},
- {t:'Variação 3 · Para gravar em áudio',a:true,s:'Oi, {nome}, tudo bem? Aqui é a [seu nome], da Ageless Clinic, da equipe da Dra. Barbara. Vi sua mensagem sobre [procedimento] e queria entender melhor o que você está buscando, para te explicar direitinho como funciona. Me conta o que você gostaria de melhorar?',d:'Leia como guia e grave do seu jeito, em até 40 segundos. Depois do áudio, mande só: “Te mandei um áudio 😊”.'}
+ {t:'Acolhedora',s:'Oi, {nome}! Tudo bem? Aqui é a Stella, da Ageless Clinic 😊\nVi que você quer saber mais sobre [procedimento]. Me conta: o que você gostaria de melhorar hoje?',d:'Boa para a maioria dos leads. Abre espaço para a pessoa falar da queixa.'},
+ {t:'Direta',s:'Oi, {nome}! Que bom ter você por aqui. Sou a Stella, da equipe da Dra. Barbara.\nPara eu te ajudar melhor: você já fez algum tratamento antes ou seria a primeira vez?',d:'Uma pergunta fácil de responder que já mostra o perfil do lead.'},
+ {t:'Para gravar em áudio',a:2,s:'Oi, {nome}, tudo bem? Aqui é a Stella, da Ageless Clinic, da equipe da Dra. Barbara. Vi sua mensagem sobre [procedimento] e queria entender melhor o que você está buscando, para te explicar direitinho como funciona. Me conta o que você gostaria de melhorar?',d:'Leia como guia e grave do seu jeito, em até 40 segundos. Depois mande só: “Te mandei um áudio 😊”.'}
 ];
-const preEl=document.getElementById('prescripts');
-preEl.innerHTML=PRE.map((x,i)=>`<div class="sc"><h3>${esc(x.t)}</h3>${x.a?'<span class="audio">Áudio</span>':''}<div class="say">${esc(x.s).replace(/\{nome\}/g,'<span class="nm-s">[nome]</span>')}</div><p class="tip">${esc(x.d)}</p><div class="row"><button class="btn" data-p="${i}">Copiar texto</button></div></div>`).join('');
-preEl.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;navigator.clipboard.writeText(PRE[+b.dataset.p].s.replace(/\{nome\}/g,'[nome]')).then(()=>toast('Texto copiado')).catch(()=>toast('Selecione o texto e copie manualmente'))});
-
+const CONS=[
+ {t:'“A consulta é paga?”',a:1,s:'É sim, {nome}. Na consulta a Dra. Barbara avalia o seu caso com calma, tira todas as suas dúvidas e monta o plano certo para você.\nVocê sai de lá sabendo exatamente o que fazer e quanto investir.',d:'Responda com segurança e mostre o que a pessoa leva da consulta.'},
+ {t:'“Achei que a avaliação era gratuita”',a:1,s:'Entendo, {nome}! Aqui a consulta é feita pela própria Dra. Barbara, com tempo para olhar o seu caso de verdade. Por isso ela tem um valor.\nÉ o que garante que você faça o tratamento certo e não gaste com o que não precisa.',d:'Não fale mal de outras clínicas. Mostre o diferencial de ser atendida pela própria Dra.'},
+ {t:'“Vou pagar sem saber se vou fazer?”',a:1,s:'Faz todo sentido essa dúvida! A consulta é justamente para você decidir com segurança.\nMesmo que não comece o tratamento agora, você sai com o diagnóstico e as orientações da Dra. para o seu caso.',d:'Tire a pressão de fechar o tratamento. A consulta tem valor por si só.'},
+ {t:'“O valor da consulta abate no tratamento?”',s:'Ótima pergunta, {nome}! [Se a clínica abater: Sim! Se você fechar o tratamento, o valor da consulta é descontado.] [Se não abater: O valor da consulta é separado, porque ela já te entrega o diagnóstico e o plano completo.]\nQuer que eu veja um horário para você?',d:'Use só a frase que vale para a clínica. Na dúvida, confirme com a Dra. antes de prometer.'},
+ {t:'“Tá cara a consulta”',a:1,s:'Entendo, {nome}. Me conta o que você está buscando? A consulta é o que evita gastar com o tratamento errado.\nSe quiser, te passo os horários desta semana.',d:'Descubra o que a pessoa quer e ligue o valor da consulta ao resultado que ela busca.'}
+];
+const OBJ=[
+ {t:'Chegou perguntando o preço do tratamento',a:1,s:'Oi, {nome}! Que bom que você chamou 😊\nO valor depende do que o seu caso precisa, por isso a Dra. Barbara faz uma consulta antes de indicar o tratamento.\nMe conta: o que você gostaria de melhorar?',d:'Nunca ignore a pergunta do preço. Explique por que depende da consulta e puxe a conversa.'},
+ {t:'“Tá caro” (tratamento)',a:1,s:'Entendo, é um investimento mesmo. Me conta: ficou acima do que você tinha planejado ou está comparando com outro lugar?\nAssim eu vejo a melhor forma de pagamento para você.',d:'Descubra o motivo antes de responder. Fale só das formas de pagamento que a clínica já oferece.'},
+ {t:'“Vou pensar”',s:'Claro, {nome}! É uma decisão importante. Ficou alguma dúvida que eu possa te ajudar agora?\nSe quiser, deixo um horário separado para você e, se mudar de ideia, é só me avisar.',d:'Quase sempre existe uma dúvida por trás. Pergunte qual é.'},
+ {t:'“Preciso falar com meu marido / minha esposa”',a:1,s:'Super entendo! Quer que eu te mande um áudio resumindo tudo, para você mostrar para ele(a)?\nSe preferir, ele(a) pode vir junto na consulta também.',d:'Facilite a conversa em casa e convide quem decide junto.'},
+ {t:'Medo ou “já fiz e não gostei”',a:1,s:'É super normal ter esse receio, {nome}. Na consulta a Dra. Barbara olha o seu caso com calma, explica cada etapa e só indica o que fizer sentido para você.',d:'Acolha primeiro, sem prometer resultado.'}
+];
+const FMT=[
+ {t:'Vídeo bolinha',w:'O lead sumiu depois de conversar bastante, ou na nova tentativa de 30 dias.',h:'Grave um recado em vídeo de 15 a 30 segundos, sorrindo, falando o nome da pessoa.',s:'Oi, {nome}! Aqui é a Stella, da clínica da Dra. Barbara. Passando só para saber se ficou alguma dúvida. Tô por aqui, tá?'},
+ {t:'Áudio',w:'Em qualquer retomada. É o formato padrão quando o lead responde.',h:'De 30 segundos a 1 minuto, tom de conversa, chamando pelo nome. Nada de ler texto pronto.',s:'Oi, {nome}, tudo bem? Lembrei de você aqui e queria saber se ainda faz sentido a gente conversar sobre o seu tratamento.'},
+ {t:'Áudio mudo',w:'Algumas horas depois que o lead parou de responder, no mesmo dia. No máximo uma vez por lead.',h:'Envie um áudio de 2 a 3 segundos sem fala. A curiosidade faz a pessoa abrir e responder “não ouvi nada”.',s:'Ops, saiu sem querer 😅 Mas aproveitando, {nome}: conseguiu ver minha última mensagem?'},
+ {t:'Visualização única',w:'Para mostrar um resultado ou mandar um recado que gere curiosidade.',h:'Envie uma foto de resultado (com autorização da paciente) ou um áudio em visualização única, e avise antes.',s:'{nome}, vou te mandar um resultado em visualização única, que só dá para ver uma vez. Olha esse caso parecido com o seu 👀'},
+ {t:'Mensagem temporária',w:'Junto com o presente, para reforçar que ele vale só por pouco tempo.',h:'Ative as mensagens temporárias só nessa conversa, mande a oferta e desative depois, para não perder o histórico.',s:'{nome}, ativei as mensagens temporárias aqui porque esse presente é só para hoje 🎁 Quer que eu reserve seu horário?'},
+ {t:'Enquete do WhatsApp',w:'Quando o lead não responde texto. Tocar numa opção é mais fácil que escrever.',h:'Crie uma enquete com 3 opções curtas. Depois responda de acordo com o que a pessoa marcou.',s:'{nome}, o que está te segurando hoje?\n• Valor\n• Medo do resultado\n• Falta de tempo'}
+];
+const LISTS={pre:PRE,cons:CONS,obj:OBJ,fmt:FMT};
+document.getElementById('pre-list').innerHTML=PRE.map((x,i)=>card(x,i,'pre')).join('');
+document.getElementById('cons-list').innerHTML=CONS.map((x,i)=>card(x,i,'cons')).join('');
+document.getElementById('obj-list').innerHTML=OBJ.map((x,i)=>card(x,i,'obj')).join('');
+document.getElementById('fmt-list').innerHTML=FMT.map((x,i)=>`<div class="card"><h3>${esc(x.t)}</h3><dl><dt>Quando</dt><dd>${esc(x.w)}</dd><dt>Como</dt><dd>${esc(x.h)}</dd></dl><div class="say">${nm(x.s,'[nome]')}</div><button class="btn" data-k="fmt" data-i="${i}">Copiar texto</button></div>`).join('');
+document.getElementById('p-manual').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)copy(LISTS[b.dataset.k][+b.dataset.i].s)});
 }
 </script>
 </body>
