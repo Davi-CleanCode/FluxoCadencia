@@ -268,7 +268,7 @@ function show(){const h=location.hash.slice(1);const t=SUB[h]?'manual':SUBA[h]?'
 window.addEventListener('hashchange',show);show();
 
 const PRESTEPS=[
- {when:'0',sub:'lead',title:'Lead manda a mensagem do anúncio',goal:'O card entra em Novo Lead.'},
+ {when:'0',sub:'lead',title:'Lead manda a mensagem do anúncio',goal:'“Quero saber mais sobre o Método Ageless…”. O card entra em Novo Lead.'},
  {when:'1 min',title:'Boas-vindas e pergunta do nome',goal:'O card vai para Tentando contato.'},
  {when:'Após',sub:'resposta',title:'Lead informa o nome',goal:'O sistema grava o nome no contato.'},
  {when:'1 min',title:'Primeira abordagem com o nome',goal:'Pergunta o que a pessoa quer melhorar.'},
@@ -276,8 +276,8 @@ const PRESTEPS=[
 ];
 document.getElementById('presteps').innerHTML=PRESTEPS.map(s=>`<div class="step"><div class="when">${esc(s.when)}${s.sub?`<small>${esc(s.sub)}</small>`:''}</div><div class="sb"><h4>${esc(s.title)}</h4><p>${esc(s.goal)}</p></div></div>`).join('')+`<div class="result on" style="margin-top:4px"><h4>Se o lead parar no meio</h4><ul><li>Não informou o nome em 2 horas, ou não respondeu à abordagem em 3 horas: a Stella recebe um aviso.</li><li>Ela tenta um follow-up criativo no mesmo dia. Se não der certo, coloca a etiqueta de follow-up.</li></ul></div>`;
 const PREMSGS=[
- {k:'Mensagem 1 · boas-vindas',title:'Boas-vindas e nome',goal:'Abrir a conversa com uma pergunta fácil.',text:'Oi! Tudo bem? Aqui é a Stella, da Ageless Clinic, clínica da Dra. Barbara 😊\nQue bom ter você por aqui! Como posso te chamar?',who:''},
- {k:'Mensagem 2 · primeira abordagem',title:'Abordagem com o nome',goal:'Fazer a pessoa contar o que quer melhorar.',text:'Prazer, {nome}! 🥰\nVi que você quer saber mais sobre os nossos tratamentos. Me conta: o que você gostaria de melhorar hoje?'}
+ {k:'Mensagem 1 · boas-vindas',title:'Boas-vindas e nome',goal:'Abrir a conversa com uma pergunta fácil.',text:'Oi! Aqui é a Stella, da equipe da Dra. Bárbara 😊\nVou te explicar direitinho como funciona o Método Ageless! Antes, como posso te chamar?',who:''},
+ {k:'Mensagem 2 · primeira abordagem',title:'Abordagem com o nome',goal:'Fazer a pessoa contar o que quer melhorar.',text:'Prazer, {nome}! 🥰\nO Método Ageless é personalizado, então primeiro quero entender você: o que você gostaria de melhorar hoje?'}
 ];
 document.getElementById('premsgs').innerHTML=PREMSGS.map(m=>`<div class="card msg"><div><span class="kicker">${esc(m.k)}</span><h3>${esc(m.title)}</h3><p class="muted" style="margin-top:6px">${esc(m.goal)}</p></div><div class="phone"><div class="bubble">${nm(m.text,'Maria')}<time>09:01</time></div></div></div>`).join('');
 
