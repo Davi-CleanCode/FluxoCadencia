@@ -121,15 +121,16 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 <main class="wrap">
 <div class="pane" id="p-visao" role="tabpanel">
   <section>
-    <div class="head"><h2>Quem faz o quê</h2><p class="muted">O sistema cuida da insistência. A Stella cuida da conversa.</p></div>
+    <div class="head"><h2>Quem faz o quê</h2><p class="muted">O sistema abre a conversa e cuida da insistência. A Stella cuida da conversa.</p></div>
     <div class="grid2">
       <div class="card hl"><span class="kicker">Automático</span><h3>O sistema</h3><ul>
+        <li>Dá as <b>boas-vindas</b>, pergunta o nome e faz a <b>primeira abordagem</b> assim que o lead chega pelo anúncio.</li>
         <li>Move o lead para a coluna <b>Follow up</b> quando a Stella coloca a etiqueta.</li>
         <li>Manda as <b>5 mensagens aprovadas</b> em 8 dias.</li>
         <li>Para tudo na primeira resposta e avisa a Stella.</li>
       </ul></div>
       <div class="card"><span class="kicker">Manual · Stella</span><h3>A Stella</h3><ul>
-        <li>Faz o <b>pré-atendimento</b> assim que o lead chega pelo anúncio.</li>
+        <li><b>Assume a conversa</b> assim que o lead responde à primeira abordagem.</li>
         <li>Conversa, contorna objeções e agenda a consulta.</li>
         <li>Usa áudio, vídeo bolinha e outros formatos que só uma pessoa consegue mandar.</li>
       </ul></div>
@@ -138,8 +139,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
   <section>
     <div class="head"><h2>A jornada do lead</h2></div>
     <div class="journey">
-      <div class="j"><span class="who">STELLA</span><h4>Pré-atendimento</h4>Responde o “quero saber mais” do anúncio.</div>
-      <div class="j"><span class="who">STELLA</span><h4>Conversa</h4>Entende o caso, contorna objeções, oferece horário.</div>
+      <div class="j auto"><span class="who">SISTEMA</span><h4>Pré-atendimento</h4>Boas-vindas, pergunta o nome e faz a primeira abordagem.</div>
+      <div class="j"><span class="who">STELLA</span><h4>Conversa</h4>Assume quando o lead responde. Entende o caso e oferece horário.</div>
       <div class="j"><span class="who">STELLA</span><h4>Parou de responder</h4>Tenta 1 formato criativo no mesmo dia.</div>
       <div class="j auto"><span class="who">SISTEMA</span><h4>Etiqueta</h4>Cadência automática de 8 dias.</div>
       <div class="j"><span class="who">STELLA</span><h4>Respondeu</h4>Retoma de onde parou, de preferência com áudio.</div>
@@ -149,10 +150,10 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
   <section>
     <div class="head"><h2>Onde o lead fica no funil</h2></div>
     <div class="board">
-      <div class="col"><b>Novo Lead</b>Chegou pelo anúncio</div>
-      <div class="col"><b>Tentando contato</b>Stella mandou mensagem</div>
+      <div class="col"><b>Novo Lead</b>Chegou pelo anúncio · boas-vindas automáticas</div>
+      <div class="col"><b>Tentando contato</b>Pré-atendimento enviado, aguardando resposta</div>
       <div class="col here"><b>Follow up</b>Mensagens automáticas</div>
-      <div class="col"><b>Contato realizado</b>Lead respondeu</div>
+      <div class="col"><b>Com Stella</b>Lead respondeu · Stella assume</div>
       <div class="col"><b>Qualificado</b>Demonstrou interesse</div>
       <div class="col"><b>Agendamento</b>Agendou a consulta</div>
       <div class="col"><b>Cliente</b>Compareceu e fechou · Ganho</div>
@@ -166,8 +167,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 </div>
 
 <div class="pane" id="p-automatico" role="tabpanel">
-  <section>
-    <div class="head"><span class="kicker">Feito pelo sistema</span><h2>Como a automação funciona</h2></div>
+  <nav class="sub" aria-label="Seções do automático"><a href="#pre-auto">Pré-atendimento</a><a href="#follow-auto">Follow-up</a></nav>
+  <section id="pre-auto">
+    <div class="head"><span class="kicker">Feito pelo sistema</span><h2>Pré-atendimento automático</h2><p class="muted">Assim que o lead manda a mensagem do anúncio, o sistema dá as boas-vindas em nome da Stella, pergunta o nome e faz a primeira abordagem já chamando pelo nome. Quando o lead responde, a conversa passa para a Stella.</p></div>
+    <div class="tl"><div id="presteps"></div></div>
+    <div class="msgs" id="premsgs" style="margin-top:14px"></div>
+  </section>
+  <section id="follow-auto">
+    <div class="head"><span class="kicker">Feito pelo sistema</span><h2>Follow-up automático</h2><p class="muted">Para o lead que parou de responder no meio da conversa.</p></div>
     <div class="grid3">
       <div class="card"><span class="num">1</span><h3 style="margin:6px 0">Etiqueta</h3><p class="muted">A Stella coloca a etiqueta <b>followupwhatsapp</b> na conversa do lead que parou de responder.</p></div>
       <div class="card"><span class="num">2</span><h3 style="margin:6px 0">Coluna Follow up</h3><p class="muted">O card vai sozinho para <b>Follow up</b>. 5 horas depois sai a 1ª mensagem.</p></div>
@@ -186,10 +193,21 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 </div>
 
 <div class="pane" id="p-manual" role="tabpanel">
-  <nav class="sub" aria-label="Seções do manual"><a href="#pre">Pré-atendimento</a><a href="#formatos">Follow-ups criativos</a><a href="#consulta">Valor da consulta</a><a href="#objecoes">Outras objeções</a><a href="#regras">Regras</a></nav>
+  <nav class="sub" aria-label="Seções do manual"><a href="#assumir">Assumir a conversa</a><a href="#pre">Pré-atendimento manual</a><a href="#formatos">Follow-ups criativos</a><a href="#consulta">Valor da consulta</a><a href="#objecoes">Outras objeções</a><a href="#regras">Regras</a></nav>
+
+  <section id="assumir">
+    <div class="head"><span class="kicker">Feito pela Stella</span><h2>Assumir a conversa</h2><p class="muted">Quando o lead responde à primeira abordagem, o card vai para <b>Com Stella</b> e você recebe um aviso. A partir daí, a conversa é sua.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="num">1</span><h3 style="margin:6px 0">Rápido</h3><p class="muted">Assuma em até <b>5 minutos</b> no horário da clínica. Lead que espera esfria.</p></div>
+      <div class="card"><span class="num">2</span><h3 style="margin:6px 0">Com áudio</h3><p class="muted">Mande um <b>áudio curto</b> chamando pelo nome e respondendo o que a pessoa contou. Ela já sabe que está falando com a Stella.</p></div>
+      <div class="card"><span class="num">3</span><h3 style="margin:6px 0">Sem recomeçar</h3><p class="muted">Leia o que o sistema já perguntou e <b>continue de onde parou</b>. Nada de repetir “como posso te chamar?”.</p></div>
+    </div>
+    <div class="note" style="margin-top:16px"><b>Nome estranho no contato?</b> O sistema grava o nome com a resposta inteira do lead. Se alguém respondeu “Oi, sou a Maria”, corrija o primeiro nome no contato para “Maria”.</div>
+    <div class="note" style="margin-top:12px"><b>Aviso de que o lead não respondeu?</b> Tente um follow-up criativo no mesmo dia (áudio, vídeo bolinha ou enquete). Se não responder, coloque a etiqueta <b>followupwhatsapp</b>.</div>
+  </section>
 
   <section id="pre">
-    <div class="head"><span class="kicker">Feito pela Stella</span><h2>Pré-atendimento</h2><p class="muted">A primeira mensagem depois do “Olá, quero saber mais sobre…” do anúncio. O objetivo é um só: fazer a pessoa responder. Responda em até 5 minutos, faça uma pergunta só e, depois de enviar, mova o card para Tentando contato.</p></div>
+    <div class="head"><span class="kicker">Feito pela Stella</span><h2>Pré-atendimento manual</h2><p class="muted">Normalmente o sistema faz as boas-vindas e a primeira abordagem. Use estas variações quando precisar fazer o contato na mão: lead que chegou por outro caminho (indicação, Instagram, ligação) ou quando o pré-atendimento automático não rodou. Faça uma pergunta só e, depois de enviar, mova o card para Tentando contato.</p></div>
     <div class="grid3" id="pre-list"></div>
   </section>
 
@@ -242,12 +260,26 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.class
 const copy=t=>navigator.clipboard.writeText(t.replace(/\{nome\}/g,'[nome]')).then(()=>toast('Texto copiado')).catch(()=>toast('Selecione o texto e copie'));
 
 const tabs=[...document.querySelectorAll('.tab')];
-const SUB={pre:1,formatos:1,consulta:1,objecoes:1,regras:1};
-function show(){const h=location.hash.slice(1);const t=SUB[h]?'manual':(['visao','automatico','manual'].includes(h)?h:'visao');
+const SUB={pre:1,formatos:1,consulta:1,objecoes:1,regras:1,assumir:1};const SUBA={'pre-auto':1,'follow-auto':1};
+function show(){const h=location.hash.slice(1);const t=SUB[h]?'manual':SUBA[h]?'automatico':(['visao','automatico','manual'].includes(h)?h:'visao');
  tabs.forEach(a=>a.setAttribute('aria-selected',String(a.dataset.t===t)));
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
- if(SUB[h]){const el=document.getElementById(h);if(el)el.scrollIntoView()}else if(h)window.scrollTo({top:document.querySelector('.tabs').offsetTop})}
+ if(SUB[h]||SUBA[h]){const el=document.getElementById(h);if(el)el.scrollIntoView()}else if(h)window.scrollTo({top:document.querySelector('.tabs').offsetTop})}
 window.addEventListener('hashchange',show);show();
+
+const PRESTEPS=[
+ {when:'0',sub:'lead',title:'Lead manda a mensagem do anúncio',goal:'O card entra em Novo Lead.'},
+ {when:'1 min',title:'Boas-vindas e pergunta do nome',goal:'O card vai para Tentando contato.'},
+ {when:'Após',sub:'resposta',title:'Lead informa o nome',goal:'O sistema grava o nome no contato.'},
+ {when:'1 min',title:'Primeira abordagem com o nome',goal:'Pergunta o que a pessoa quer melhorar.'},
+ {when:'Após',sub:'resposta',title:'Passa para a Stella',goal:'O card vai para Com Stella e a Stella recebe o aviso.'}
+];
+document.getElementById('presteps').innerHTML=PRESTEPS.map(s=>`<div class="step"><div class="when">${esc(s.when)}${s.sub?`<small>${esc(s.sub)}</small>`:''}</div><div class="sb"><h4>${esc(s.title)}</h4><p>${esc(s.goal)}</p></div></div>`).join('')+`<div class="result on" style="margin-top:4px"><h4>Se o lead parar no meio</h4><ul><li>Não informou o nome em 2 horas, ou não respondeu à abordagem em 3 horas: a Stella recebe um aviso.</li><li>Ela tenta um follow-up criativo no mesmo dia. Se não der certo, coloca a etiqueta de follow-up.</li></ul></div>`;
+const PREMSGS=[
+ {k:'Mensagem 1 · boas-vindas',title:'Boas-vindas e nome',goal:'Abrir a conversa com uma pergunta fácil.',text:'Oi! Tudo bem? Aqui é a Stella, da Ageless Clinic, clínica da Dra. Barbara 😊\nQue bom ter você por aqui! Como posso te chamar?',who:''},
+ {k:'Mensagem 2 · primeira abordagem',title:'Abordagem com o nome',goal:'Fazer a pessoa contar o que quer melhorar.',text:'Prazer, {nome}! 🥰\nVi que você quer saber mais sobre os nossos tratamentos. Me conta: o que você gostaria de melhorar hoje?'}
+];
+document.getElementById('premsgs').innerHTML=PREMSGS.map(m=>`<div class="card msg"><div><span class="kicker">${esc(m.k)}</span><h3>${esc(m.title)}</h3><p class="muted" style="margin-top:6px">${esc(m.goal)}</p></div><div class="phone"><div class="bubble">${nm(m.text,'Maria')}<time>09:01</time></div></div></div>`).join('');
 
 const MSGS=[
  {when:'5h',sub:'depois',title:'Lembrete leve',goal:'Puxar a conversa de volta sem pressão.',text:'Oi, {nome}! Conseguiu ver minha última mensagem? 😊',reply:'Retome exatamente de onde a conversa parou.'},
